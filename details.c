@@ -4,7 +4,7 @@
 
 typedef struct
 {
-    int dd, mm, yy;
+    char d[3], m[3], y[5];
 }
 date;
 
@@ -24,6 +24,19 @@ typedef struct
 }
 student;
 
+void check_dob(student *s)
+{
+    if (strlen(s->dob.d) < 2)
+    {
+        s->dob.d[1] = s->dob.d[0];
+        s->dob.d[0] = '0';
+    }
+    if (strlen(s->dob.m) < 2)
+    {
+        s->dob.m[1] = s->dob.m[0];
+        s->dob.m[0] = '0';
+    }
+}
 void input(student *s, int r)
 {
     printf("Enter name of student: ");
@@ -33,7 +46,8 @@ void input(student *s, int r)
     printf("Enter mother name of student: ");
     scanf(" %[^\n]s", s->mname);
     printf("Enter date of birth(dd-mm-yyy): ");
-    scanf("%d-%d-%d", &s->dob.dd, &s->dob.mm, &s->dob.yy);
+    scanf(" %s-%s-%s", s->dob.d, s->dob.m, s->dob.y);
+    check_dob(s);
     printf("Enter address of student: ");
     scanf(" %[^\n]s", s->address);
     printf("Enter age of student: ");
@@ -60,7 +74,7 @@ void file(student *s)
     fprintf(fptr, "Regd. No.: %s\n", s->regno);
     fprintf(fptr, "Father name: %s\n", s->fname);
     fprintf(fptr, "Mother name: %s\n", s->mname);
-    fprintf(fptr, "Date of Birth: %d-%d-%d\n", s->dob.dd, s->dob.mm, s->dob.yy);
+    fprintf(fptr, "Date of Birth: %s-%s-%s\n", s->dob.d, s->dob.m, s->dob.y);
     fprintf(fptr, "Address: %s\n", s->address);
     fprintf(fptr, "EAPCET rank: %d\n", s->rank);
     fprintf(fptr, "Age: %d\n", s->age);
