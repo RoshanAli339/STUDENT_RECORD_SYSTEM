@@ -46,7 +46,7 @@ void input(student *s, int r)
     scanf(" %[^\n]s", s->mail);
     printf("Enter EAMCET/EAPCET rank of student: ");
     scanf("%d", &s->rank);
-    sprintf(s->regno, "T21CSEC0%d", r);
+    sprintf(s->regno, "T21CSE0%d", r);
 }
 
 
